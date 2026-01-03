@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./components/login/Login";
-import CreateQuiz from "./CreateQuiz";
+import CreateQuiz from "./components/createquiz/CreateQuiz";
 import PlayQuiz from "./PlayQuiz";
 import Result from "./Result";
 import CreatorResults from "./CreatorResults";
@@ -13,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/create" element={<CreateQuiz />} />
+        <Route path="/create/:quizId" element={<CreateQuiz />} />
         <Route path="/quiz/:quizId" element={<PlayQuiz />} />
         <Route path="/result/:attemptId" element={<Result />} />
         <Route path="/creator/:quizId" element={<CreatorResults />} />

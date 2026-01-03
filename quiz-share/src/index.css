@@ -32,3 +32,7 @@ button:hover{
   background: rgb(238, 129, 27);
   transform: scale(1.03);
 }
+
+h2{
+  color:rgb(21, 81, 211)!important;
+}

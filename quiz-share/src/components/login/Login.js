@@ -15,8 +15,8 @@ function Login() {
 
   return (
     <div className="container">
-    <div className="login-container main border p-5 rounded bg-white">
-      <h2 className="text-primary">Enter your name</h2>
+    <div className="login-container main border p-md-5 p-3 rounded bg-white">
+      <h2 className="">Enter your name</h2>
       <input type="text" className="p-2 w-100 mt-3" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)}/>
       <button onClick={handleLogin} className="mt-3 p-2 px-3 fw-bold">
         Continue

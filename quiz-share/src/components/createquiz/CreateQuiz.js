@@ -1,57 +1,95 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "../../supabase";
 import "./createquiz.css";
 
 function CreateQuiz() {
-  const creator = sessionStorage.getItem("playerName");
+  const { quizId: paramQuizId } = useParams();
+  const navigate = useNavigate();
 
+  const creator = sessionStorage.getItem("playerName");
   const TOTAL_QUESTIONS = 5;
 
-  // all saved questions
+  // quiz state
+  const [quizId, setQuizId] = useState(null);
+  const [shareLink, setShareLink] = useState("");
+
+  // creation state
   const [questions, setQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // current form
+  // form state
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState(["", "", "", ""]);
   const [answer, setAnswer] = useState("");
 
-  const [shareLink, setShareLink] = useState("");
-  const [quizId, setQuizId] = useState("");
-
+  /* ----------------------------------
+     Guard: require login
+  ---------------------------------- */
   useEffect(() => {
     if (!creator) {
       alert("Please login first");
-      window.location.href = "/";
+      navigate("/");
     }
-  }, [creator]);
+  }, [creator, navigate]);
 
-  // validate form
+  /* ----------------------------------
+     Load quiz if URL has quizId
+  ---------------------------------- */
+  useEffect(() => {
+    if (!paramQuizId) return;
+
+    const loadQuiz = async () => {
+      const { data, error } = await supabase
+        .from("quizzes")
+        .select("*")
+        .eq("id", paramQuizId)
+        .single();
+
+      if (error || !data) {
+        alert("Quiz not found");
+        navigate("/create");
+        return;
+      }
+
+      setQuizId(data.id);
+      setShareLink(`${window.location.origin}/quiz/${data.id}`);
+    };
+
+    loadQuiz();
+  }, [paramQuizId, navigate]);
+
+  /* ----------------------------------
+     Helpers
+  ---------------------------------- */
   const isValid = () =>
     question.trim() &&
     options.every(o => o.trim()) &&
     answer.trim();
 
-  // save question (Q1 → Q4)
+  const resetForm = () => {
+    setQuestion("");
+    setOptions(["", "", "", ""]);
+    setAnswer("");
+  };
+
+  /* ----------------------------------
+     Save question (Q1 → Q4)
+  ---------------------------------- */
   const saveQuestion = () => {
     if (!isValid()) {
       alert("Fill all fields");
       return;
     }
 
-    setQuestions(prev => [
-      ...prev,
-      { question, options, answer }
-    ]);
-
-    setQuestion("");
-    setOptions(["", "", "", ""]);
-    setAnswer("");
-
+    setQuestions(prev => [...prev, { question, options, answer }]);
+    resetForm();
     setCurrentIndex(prev => prev + 1);
   };
 
-  // save last question + create quiz
+  /* ----------------------------------
+     Save last question & create quiz
+  ---------------------------------- */
   const generateQuiz = async () => {
     if (!isValid()) {
       alert("Fill all fields");
@@ -82,15 +120,21 @@ function CreateQuiz() {
       return;
     }
 
-    setQuizId(data.id);
-    setShareLink(`${window.location.origin}/quiz/${data.id}`);
+    // redirect to URL-based route
+    navigate(`/create/${data.id}`);
   };
 
+  /* ----------------------------------
+     UI
+  ---------------------------------- */
   return (
-    <div style={{ maxWidth: "600px", margin: "40px auto" }}>
+    <div className="main p-md-5 p-3" style={{ maxWidth: "600px", margin: "40px auto" }}>
       <h2>Create {creator}'s Quiz</h2>
 
-      {!shareLink && (
+      {/* =============================
+          CREATE MODE
+         ============================= */}
+      {!quizId && (
         <>
           <h3>
             Question {currentIndex + 1} / {TOTAL_QUESTIONS}
@@ -141,27 +185,16 @@ function CreateQuiz() {
         </>
       )}
 
-      {shareLink && (
-        <div
-          style={{
-            marginTop: "20px",
-            padding: "15px",
-            border: "1px solid #ccc",
-            borderRadius: "6px",
-            background: "#f9f9f9"
-          }}
-        >
-          <p><strong>Share this link with your friend:</strong></p>
-
-          <input
-            type="text"
-            value={shareLink}
-            readOnly
-            style={{ width: "100%", padding: "8px" }}
-            onClick={e => e.target.select()}
-          />
+      {/* =============================
+          SHARE MODE
+         ============================= */}
+      {quizId && shareLink && (
+        <div className="share-link-sec p-4">
+          <p className="fw-bold fs-5">Share this link with your friend:</p>
+          <input type="text" className="overflow-hidden no-wrap" value={shareLink} readOnly onClick={e => e.target.select()}/>
 
           <button
+            className="mt-2"
             onClick={() => {
               navigator.clipboard.writeText(shareLink);
               alert("Link copied!");
@@ -179,14 +212,17 @@ function CreateQuiz() {
 
           <p>
             View friend results 👉{" "}
-            <a
-              href={`/creator/${quizId}`}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={`/creator/${quizId}`} target="_blank" rel="noreferrer">
               Open Results
             </a>
           </p>
+
+          <button
+            className="mt-3"
+            onClick={() => navigate("/create")}
+          >
+            Create New Quiz
+          </button>
         </div>
       )}
     </div>

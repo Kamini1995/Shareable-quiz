@@ -1,0 +1,18 @@
+.share-link-sec{
+    margin-top: 20px;
+    /* padding: 15px; */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+}
+.share-link-sec p:first-child{
+    color: rgb(238, 129, 27);;
+}
+.share-link-sec input{
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: #ccc;     
+   text-overflow: ellipsis; 
+}
