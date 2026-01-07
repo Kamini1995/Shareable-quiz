@@ -33,8 +33,8 @@ function FriendAnswers() {
   if (!quiz || !attempt) return <p>Loading answers...</p>;
 
   return (
-    <div style={{ maxWidth: "700px", margin: "40px auto" }}>
-      <h2>Answers – {attempt.player_name}</h2>
+    <div className="main p-md-5 p-3 rounded bg-white">
+      <h2 className="text-center">Answers – {attempt.player_name}</h2>
 
       {quiz.questions.map((q, i) => {
         const userAnswer = attempt.answers?.[i];

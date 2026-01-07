@@ -3,7 +3,7 @@ import Login from "./components/login/Login";
 import CreateQuiz from "./components/createquiz/CreateQuiz";
 import PlayQuiz from "./PlayQuiz";
 import Result from "./Result";
-import CreatorResults from "./CreatorResults";
+import CreatorResults from "./components/creatorresult/CreatorResults";
 import CreatorAnswers from "./CreatorAnswers";
 import FriendAnswers from "./FriendAnswers";
 

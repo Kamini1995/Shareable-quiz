@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "./supabase";
 import { useEffect, useState } from "react";
+import "./components/login/login.css"
 
 function PlayQuiz() {
   const { quizId } = useParams();
@@ -92,8 +93,8 @@ function PlayQuiz() {
      ========================= */
   if (!started) {
     return (
-      <div style={{ maxWidth: "400px", margin: "80px auto", textAlign: "center" }}>
-        <h2>You are playing {quiz.creator_name}'s Quiz 🎮</h2>
+      <div className=" login-container p-md-5 p-3 main bg-white rounded text-center" >
+        <h2 className="text-center">You are playing {quiz.creator_name}'s Quiz 🎮</h2>
 
         <input
           type="text"
@@ -117,10 +118,10 @@ function PlayQuiz() {
      QUIZ SCREEN
      ========================= */
   return (
-    <div style={{ maxWidth: "600px", margin: "40px auto" }}>
-      <h2>You are playing {quiz.creator_name}'s Quiz</h2>
+    <div className="main p-md-5 p-3 rounded">
+      <h2 className="text-center">You are playing {quiz.creator_name}'s Quiz</h2>
 
-      <h3>
+      <h3 className="">
         Question {currentIndex + 1} of {quiz.questions.length}
       </h3>
 
@@ -138,7 +139,7 @@ function PlayQuiz() {
         </label>
       ))}
 
-      <button onClick={handleNext}>
+      <button className="px-3 p-2 fw-bold" onClick={handleNext}>
         {currentIndex === quiz.questions.length - 1
           ? "Submit Quiz"
           : "Next"}

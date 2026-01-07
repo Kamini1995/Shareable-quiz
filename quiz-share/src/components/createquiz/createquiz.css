@@ -9,10 +9,11 @@
     color: rgb(238, 129, 27);;
 }
 .share-link-sec input{
-    width: 100%;
-    padding: 8px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    color: #ccc;     
-   text-overflow: ellipsis; 
+    color: #ccc;  
+    cursor: pointer;   
+}
+.share-text{
+color: red;
 }

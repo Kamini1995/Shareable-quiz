@@ -128,7 +128,7 @@ function CreateQuiz() {
      UI
   ---------------------------------- */
   return (
-    <div className="main p-md-5 p-3" style={{ maxWidth: "600px", margin: "40px auto" }}>
+    <div className="main p-md-5 p-3 text-center rounded" >
       <h2>Create {creator}'s Quiz</h2>
 
       {/* =============================
@@ -172,13 +172,13 @@ function CreateQuiz() {
           />
 
           {currentIndex < TOTAL_QUESTIONS - 1 && (
-            <button onClick={saveQuestion}>
+            <button className="px-3 p-2" onClick={saveQuestion}>
               Save & Next Question
             </button>
           )}
 
           {currentIndex === TOTAL_QUESTIONS - 1 && (
-            <button onClick={generateQuiz}>
+            <button className="px-3 p-2" onClick={generateQuiz}>
               Generate Quiz
             </button>
           )}
@@ -190,39 +190,26 @@ function CreateQuiz() {
          ============================= */}
       {quizId && shareLink && (
         <div className="share-link-sec p-4">
-          <p className="fw-bold fs-5">Share this link with your friend:</p>
-          <input type="text" className="overflow-hidden no-wrap" value={shareLink} readOnly onClick={e => e.target.select()}/>
-
-          <button
-            className="mt-2"
-            onClick={() => {
-              navigator.clipboard.writeText(shareLink);
-              alert("Link copied!");
-            }}
-          >
-            Copy Link
-          </button>
-
-          <p style={{ color: "red", marginTop: "10px" }}>
+          <p className="fw-bold fs-5 mb-2">Share this link with your friend:</p>
+          <input type="text" className="w-100 text-truncate p-2" value={shareLink} readOnly onClick={e => e.target.select()}/>
+          <button className="mt-3 px-3 p-2 fw-bold" onClick={() => { navigator.clipboard.writeText(shareLink);
+              alert("Link copied!");}}>Copy Link</button>
+          <p className="share-text mt-3" style={{  }}>
             ⚠️ Ask your friend to open this link in:
             <br />• Incognito window
             <br />• Another browser
             <br />• Another device
           </p>
 
-          <p>
-            View friend results 👉{" "}
+          <p> View friend results 👉{" "}
             <a href={`/creator/${quizId}`} target="_blank" rel="noreferrer">
               Open Results
             </a>
           </p>
 
-          <button
-            className="mt-3"
-            onClick={() => navigate("/create")}
-          >
+          {/* <button className="mt-3 p-2 px-3 fw-medium" onClick={() => navigate("/create")} >
             Create New Quiz
-          </button>
+          </button> */}
         </div>
       )}
     </div>

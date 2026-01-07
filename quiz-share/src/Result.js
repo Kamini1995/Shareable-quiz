@@ -33,42 +33,34 @@ function Result() {
   if (!quiz || !attempt) return <p>Loading result...</p>;
 
   return (
-    <div style={{ maxWidth: "600px", margin: "40px auto" }}>
-      <h2>{attempt.player_name}'s Result</h2>
+    <div className="main p-5 p-3 rounded">
+      <h2 className="text-center mb-2">{attempt.player_name}'s Result</h2>
+    
+      <div className="table-responsive rounded overflow-hidden border">
+      <table className="table table-bordered mb-0 text-center align-items-center">
+      <thead className="table-light">
+      <tr>
+        <th className="align-middle">Name</th>
+        <th className="align-middle">Score</th>
+        <th className="align-middle">View Answers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="align-middle">{attempt.player_name}</td>
+        <td className="align-middle">
+          {attempt.score} / {quiz.questions.length}
+        </td>
+        <td className="align-middle">
+          <button className="p-2 px-3 fs-6 fw-bold" onClick={() => window.open(`/result/answers/${attemptId}`, "_blank")}>
+            <i class="bi bi-eye"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-      <table
-        border="1"
-        width="100%"
-        style={{ borderCollapse: "collapse" }}
-      >
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Score</th>
-            <th>View Answers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{attempt.player_name}</td>
-            <td>
-              {attempt.score} / {quiz.questions.length}
-            </td>
-            <td>
-              <button
-                onClick={() =>
-                  window.open(
-                    `/result/answers/${attemptId}`,
-                    "_blank"
-                  )
-                }
-              >
-                View Answers
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   );
 }
